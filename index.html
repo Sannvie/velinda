@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Velinda 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+font-family:'Montserrat',sans-serif;
+overflow:hidden;
+color:white;
+transition:0.7s;
+}
+
+body.dark{
+background:linear-gradient(135deg,#050505,#1a1a1a);
+}
+
+/* THEME SWITCH */
+.switch{
+position:fixed;
+top:15px;
+right:15px;
+width:56px;
+height:28px;
+background:rgba(255,255,255,0.3);
+border-radius:50px;
+display:flex;
+align-items:center;
+padding:3px;
+cursor:pointer;
+backdrop-filter:blur(10px);
+z-index:9999;
+}
+.toggle{
+width:22px;
+height:22px;
+background:white;
+border-radius:50%;
+transition:0.4s;
+}
+body.dark .toggle{transform:translateX(28px);}
+
+/* OPENING */
+.cinematic{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+animation:cinematicFade 4s ease forwards;
+}
+@keyframes cinematicFade{
+0%{opacity:1;}
+70%{opacity:1;}
+100%{opacity:0;visibility:hidden;}
+}
+.cinematic h1{
+font-family:'Cormorant Garamond',serif;
+font-size:42px;
+animation:zoomIn 2s ease forwards;
+}
+@keyframes zoomIn{
+from{opacity:0;transform:scale(0.5);}
+to{opacity:1;transform:scale(1);}
+}
+
+/* CARD */
+.card{
+width:95%;
+max-width:400px;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(15px);
+border-radius:26px;
+padding:26px;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,0.35);
+position:relative;
+z-index:10;
+animation:cardIn 1.2s cubic-bezier(.17,.89,.32,1.49) forwards;
+}
+
+@keyframes cardIn{
+from{opacity:0;transform:scale(0.7) translateY(60px);}
+to{opacity:1;transform:scale(1) translateY(0);}
+}
+
+.card.exit{
+animation:cardOut 0.8s ease forwards;
+}
+@keyframes cardOut{
+to{opacity:0;transform:scale(1.15);filter:blur(8px);}
+}
+
+.special-name{
+font-family:'Cormorant Garamond',serif;
+font-size:28px;
+margin-bottom:15px;
+}
+
+.intro-title{
+font-size:18px;
+margin-bottom:18px;
+}
+
+input{
+width:80%;
+padding:10px;
+border-radius:20px;
+border:none;
+margin:12px 0;
+text-align:center;
+}
+
+button{
+background:linear-gradient(135deg,#ff5f7e,#ff3b63);
+border:none;
+color:white;
+padding:10px 26px;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{transform:scale(1.1);}
+
+/* SLIDER */
+.slider{position:relative;}
+.slide{display:none;}
+.slide.active{display:block;}
+.slider{
+    margin-bottom:14px;
+}
+
+.nav{
+    margin-bottom:12px;
+}
+
+.message-box{
+    margin-bottom:18px;
+}
+
+img,video{
+width:100%;
+aspect-ratio:1/1;
+object-fit:cover;
+border-radius:15px;
+margin:8px 0;
+}
+
+.nav{
+display:flex;
+justify-content:space-between;
+margin-top:8px;
+}
+
+.message-box{
+margin-top:14px;
+min-height:50px;
+font-size:14px;
+}
+
+/* SURAT */
+h2{
+margin-bottom:18px;
+}
+
+.letter{
+text-align:left;
+font-size:14px;
+line-height:1.9;
+white-space:pre-line;
+margin-top:15px;
+margin-bottom:26px;
+min-height:190px;
+}
+
+/* GAME */
+.game{margin-top:20px;position:relative;height:150px;}
+.no-btn{position:absolute;}
+body.shake{
+animation:shake .4s;
+}
+
+@keyframes shake{
+0%{transform:translate(0)}
+25%{transform:translate(-5px,5px)}
+50%{transform:translate(5px,-5px)}
+75%{transform:translate(-5px,-5px)}
+100%{transform:translate(0)}
+}
+
+/* LOVE RAIN */
+.falling-love{
+position:fixed;
+top:-20px;
+opacity:0.8;
+font-size:18px;
+animation:fall linear forwards;
+pointer-events:none;
+}
+@keyframes fall{
+to{transform:translateY(110vh);opacity:0.3;}
+}
+
+/* FULLSCREEN POP */
+.full-pop{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:999999;
+overflow:hidden;
+}
+
+.pop{
+position:absolute;
+font-size:34px;
+animation:pop 1.4s ease-out forwards;
+}
+@keyframes pop{
+0%{transform:scale(0) translateY(0);opacity:1;}
+60%{transform:scale(1.4) translateY(-120px);}
+100%{transform:scale(0) translateY(-260px);opacity:0;}
+}
+
+/* FLASH */
+.flash{
+position:fixed;
+inset:0;
+background:white;
+opacity:0;
+pointer-events:none;
+animation:flash 0.35s;
+z-index:999998;
+}
+@keyframes flash{
+0%{opacity:0;}
+40%{opacity:0.9;}
+100%{opacity:0;}
+}
+.final-screen h1{
+    margin-bottom:18px;
+}
+
+.final-screen p{
+    margin-bottom:28px;
+    font-size:15px;
+}
+
+.final-screen button{
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cinematic">
+<h1>Untuk Velinda❤️</h1>
+</div>
+
+<div class="switch" onclick="toggleTheme()">
+<div class="toggle"></div>
+</div>
+
+<audio id="bgMusic" src="lagu.mp3" loop></audio>
+
+<div class="card" id="card">
+<div class="special-name">Velinda Icha Natalia 💝</div>
+<div class="intro-title">Masukkan Password Tanggal Jadian (Bulan/Tanggal/Tahun)</div>
+<input type="date" id="pass">
+<br>
+<button onclick="checkPass()">Masuk 💌</button>
+</div>
+
+<script>
+let typingTimer = null;
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+/* LOVE RAIN */
+setInterval(()=>{
+const l=document.createElement("div");
+l.className="falling-love";
+l.innerHTML=Math.random()>0.5?"🤍":"💖";
+l.style.left=Math.random()*100+"vw";
+l.style.animationDuration=(6+Math.random()*5)+"s";
+document.body.appendChild(l);
+setTimeout(()=>l.remove(),12000);
+},650);
+
+/* MUSIC */
+const music=document.getElementById("bgMusic");
+music.volume=0;
+const fade=setInterval(()=>{
+if(music.volume<0.5) music.volume+=0.02;
+else clearInterval(fade);
+},150);
+
+const correctPassword="2025-10-08";
+
+function animateTransition(next){
+const card=document.getElementById("card");
+card.classList.add("exit");
+setTimeout(next,700);
+}
+
+function checkPass(){
+if(document.getElementById("pass").value===correctPassword){
+music.play();
+animateTransition(mainPage);
+}else alert("Tanggalnya salah 😝");
+}
+
+/* SLIDER */
+const messages=[
+"Aku selalu senyum tiap buka ig dan liat video ini sayang❤️, berawal dari sini semuanya🥰",
+"Foto editan kamuu paling favorit akuu😍😍 habis dengerin puisi rajawali yang menggebu gebu itu🥰",
+"Foto baru kitaaa, plis manja banget disini aku:v",
+"Make up natural kamu paling cantik sayangkuuu😍",
+"After gereja wajib selfie ya sayang❤️, ada satu hal lagi yang wajib selain ini:v",
+"Gereja lagii, banyakin foto gereja biar beriman. Ini awal awal kita ketemu aku ingat pas disini tuh aku denger kamu baca prompter gitu digereja bagus banget pelafalannya😍🥰",
+"Jalan jalan ke kota lamaa seneng banget akuu🥰🥰",
+"Habis nyanyi di yudisium, formal dulu dikit🥰",
+"Ini sebelum kita latihan GBA, dan disini juga aku inget kita ngetawain satu nada itu pas latihan bareng:v",
+"Our sweet photoooo🤍"
+];
+
+let currentSlide=0, slides, messageBox;
+
+function mainPage(){
+const card=document.getElementById("card");
+card.classList.remove("exit");
+card.innerHTML=`
+<div class="special-name">Velinda Icha Natalia 💝</div>
+
+<div class="slider">
+<div class="slide active"><video src="video1.mp4" autoplay muted loop></video></div>
+<div class="slide"><img src="foto1.jpg"></div>
+<div class="slide"><img src="foto2.jpg"></div>
+<div class="slide"><img src="foto3.jpg"></div>
+<div class="slide"><img src="foto4.jpg"></div>
+<div class="slide"><img src="foto5.jpg"></div>
+<div class="slide"><img src="foto6.jpg"></div>
+<div class="slide"><img src="foto7.jpg"></div>
+<div class="slide"><img src="foto8.jpg"></div>
+<div class="slide"><img src="foto9.jpg"></div>
+</div>
+
+<div class="nav">
+<button onclick="prev()">⬅</button>
+<button onclick="next()">➡</button>
+</div>
+
+<div class="message-box" id="message"></div>
+<button onclick="animateTransition(showLetter)">Lanjut 💕</button>
+`;
+
+slides=document.querySelectorAll(".slide");
+messageBox=document.getElementById("message");
+typeText(messages[0],messageBox);
+}
+
+function showSlide(i){
+slides[currentSlide].classList.remove("active");
+currentSlide=(i+slides.length)%slides.length;
+slides[currentSlide].classList.add("active");
+typeText(messages[currentSlide],messageBox);
+}
+
+function next(){showSlide(currentSlide+1);}
+function prev(){showSlide(currentSlide-1);}
+
+function typeText(text, el){
+    if(typingTimer) clearInterval(typingTimer);
+
+    el.innerHTML = "";
+    let i = 0;
+
+    typingTimer = setInterval(() => {
+        el.innerHTML += text.charAt(i);
+        i++;
+        if(i >= text.length){
+            clearInterval(typingTimer);
+            typingTimer = null;
+        }
+    }, 40);
+}
+
+
+/* SURAT */
+function showLetter(){
+const card=document.getElementById("card");
+card.classList.remove("exit");
+card.innerHTML=`
+<h2>Untuk Velinda 🤍</h2>
+<div class="letter" id="letterBox"></div>
+<button onclick="animateTransition(showGame)">Lanjut Lagi 💖</button>
+`;
+
+const letter=`Untuk kamu sayangku, Velinda Icha Natalia
+
+Terima kasih sudah hadir di hidup aku.
+Terima kasih untuk semua senyum kamu berikan,
+semua sabar,
+dan semua cinta yang kamu kasih.
+
+Semoga aku juga bisa memberi hal yang sama buat kamu,
+menjadi seseorang yang selalu ada,
+yang bisa membuatmu merasa dicintai, dihargai, dan bahagia.
+
+Aku sayang kamu❤️`;
+
+typeText(letter,document.getElementById("letterBox"));
+}
+
+/* GAME */
+function showGame(){
+const card=document.getElementById("card");
+card.classList.remove("exit");
+card.innerHTML=`
+<h2>Kamu sayang aku ga?😳 (coba aja pencet Tidak)</h2>
+<div class="game">
+<button onclick="yesLove()">Iya dong 💖</button>
+<button class="no-btn" id="noBtn">Tidak 😝</button>
+</div>
+`;
+function moveNo(){
+    const maxX = card.clientWidth - noBtn.offsetWidth;
+    const maxY = 100;
+
+    noBtn.style.left = Math.random()*maxX + "px";
+    noBtn.style.top = Math.random()*maxY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+}
+
+/* YES */
+function yesLove(){
+animateTransition(()=>{
+const card=document.getElementById("card");
+card.classList.remove("exit");
+card.innerHTML=`
+<div class="final-screen">
+    <h1>Happy Valentine Day Sayang💝</h1>
+    <p>Terima kasih sudah menjadi bagian terindah dalam hidupku.
+Aku bersyukur punya kamu sayang❤️</p>
+    <button onclick="startFinale()">Klik Aku 🎆</button>
+</div>
+`;
+});
+}
+
+/* FULLSCREEN POP */
+function startFinale(){
+
+const flash=document.createElement("div");
+flash.className="flash";
+document.body.appendChild(flash);
+setTimeout(()=>flash.remove(),350);
+
+const wrap=document.createElement("div");
+wrap.className="full-pop";
+document.body.appendChild(wrap);
+
+for(let i=0;i<420;i++){
+    const p=document.createElement("div");
+    p.className="pop";
+    p.innerHTML = Math.random() > 0.3 ? "💖" : "✨";
+
+    const x = Math.random()*window.innerWidth;
+    const y = Math.random()*window.innerHeight;
+
+    p.style.left = x + "px";
+    p.style.top = y + "px";
+
+    p.style.animationDuration = (1.3 + Math.random()*1.5) + "s";
+
+    wrap.appendChild(p);
+}
+
+setTimeout(()=>wrap.remove(),2600);
+document.body.classList.add("shake");
+setTimeout(()=>document.body.classList.remove("shake"),400);
+
+}
+
+</script>
+
+</body>
+</html>
